@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --apple-blue: #007aff;
+        --apple-bg: #f5f5f7;
+        --apple-card: rgba(255, 255, 255, 0.72);
+        --apple-border: rgba(255, 255, 255, 0.4);
+        --apple-stroke: rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+        @apply text-slate-900 antialiased;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+        background:
+            radial-gradient(at 0% 0%, rgba(0, 122, 255, 0.75) 0, transparent 55%),
+            radial-gradient(at 100% 0%, rgba(191, 64, 191, 0.6) 0, transparent 55%),
+            radial-gradient(at 0% 100%, rgba(255, 149, 0, 0.45) 0, transparent 55%),
+            radial-gradient(at 100% 100%, rgba(88, 86, 214, 0.55) 0, transparent 55%),
+            linear-gradient(180deg, #050816 0%, #0b1120 40%, #020617 100%);
+        min-height: 100vh;
+    }
+}
+
+@layer components {
+    .container-xl {
+        @apply max-w-7xl mx-auto px-6 lg:px-12;
+    }
+
+    .navbar {
+        @apply sticky top-0 z-50 py-4;
+        @apply bg-white/60 backdrop-blur-xl border-b border-white/20;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    }
+    .card {
+        @apply rounded-[32px] border relative overflow-hidden;
+        background: var(--apple-card);
+        border-color: var(--apple-border);
+        box-shadow: 
+            0 24px 60px rgba(15, 23, 42, 0.18),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(26px) saturate(185%);
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 10% 0, rgba(255, 255, 255, 0.65), transparent 60%),
+            radial-gradient(circle at 90% 0, rgba(255, 255, 255, 0.25), transparent 55%);
+        opacity: 0.9;
+        pointer-events: none;
+    }
+
+    .card > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .section-title {
+        @apply text-[18px] lg:text-[20px] font-semibold tracking-tight text-slate-900 mb-6;
+    }
+
+    .form-group label {
+        @apply block text-[11px] font-semibold text-slate-500 uppercase tracking-[0.18em] mb-2;
+    }
+
+    .input-field {
+        @apply w-full rounded-2xl px-5 py-3.5 text-[15px] transition-all duration-300;
+        @apply bg-gray-100/50 border-transparent text-slate-900;
+        @apply shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)];
+        @apply focus:bg-white focus:ring-[4px] focus:ring-blue-500/10 focus:border-blue-500/50 outline-none;
+    }
+
+   
+    .btn-primary {
+        @apply relative overflow-hidden rounded-2xl px-6 py-3.5 text-[15px] font-bold text-white transition-all duration-300;
+        background: linear-gradient(180deg, #007AFF 0%, #0056D2 100%);
+        box-shadow: 
+            0 10px 25px rgba(0, 122, 255, 0.3),
+            inset 0 1px 1px rgba(255, 255, 255, 0.3);
+        @apply hover:brightness-110 hover:shadow-blue-500/40 active:scale-95;
+    }
+
+    .category-tag {
+      @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold tracking-tight uppercase border;
+    }
+    
+    .tag-student {
+        @apply bg-blue-500/10 text-blue-600 border-blue-500/10;
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.05));
+    }
+    
+    .tag-teacher {
+        @apply bg-orange-500/10 text-orange-600 border-orange-500/10;
+        background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.05));
+    }
+
+    
+    .action-btn {
+        @apply w-10 h-10 inline-flex items-center justify-center rounded-full transition-all duration-300;
+        @apply bg-white border border-black/5 shadow-sm text-slate-600;
+        @apply hover:scale-110 active:scale-90;
+    }
+
+    .edit-btn:hover { @apply bg-blue-500 text-white shadow-lg shadow-blue-500/30; }
+    .delete-btn:hover { @apply bg-red-500 text-white shadow-lg shadow-red-500/30; }
+
+    
+    table {
+        @apply w-full border-separate;
+        border-spacing: 0;
+    }
+
+    thead tr {
+        @apply bg-white/60;
+    }
+
+    tbody tr {
+        @apply transition-colors;
+    }
+
+    tbody tr:hover {
+        background: rgba(255, 255, 255, 0.75);
+    }
+
+    .td-style {
+        @apply px-6 py-4 text-[14px] text-slate-800 align-middle;
+    }
+
+    .th-style {
+        @apply px-6 py-5 text-[12px] font-bold text-slate-400 uppercase tracking-widest;
+    }
+
+    .badge-info {
+        @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold;
+        @apply bg-white/70 text-slate-600 border border-white/60;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+}

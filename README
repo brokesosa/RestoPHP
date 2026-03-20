@@ -1,0 +1,45 @@
+Installation Rapide
+Suivez ces étapes pour installer et lancer le projet sur votre machine locale.
+
+1. Prérequis (Frontend)
+Le projet utilise Vite et Tailwind CSS pour une interface ultra-rapide.
+
+Ouvrez votre terminal dans le dossier du projet.
+
+Installez les dépendances nécessaires :
+
+Bash
+npm install vite tailwindcss postcss autoprefixer
+Installez toutes les autres dépendances :
+
+Bash
+npm install
+Lancez le serveur de développement pour le CSS :
+
+Bash
+npm run dev
+2. Configuration du Serveur (WAMP)
+Installez WampServer (ou XAMPP).
+
+Dézippez le dossier du projet et placez-le dans le répertoire www de Wamp (ex: C:\wamp64\www\restophp).
+
+Lancez WampServer.
+
+3. Base de Données (MySQL)
+Ouvrez votre navigateur et allez sur localhost/phpmyadmin.
+
+Créez une nouvelle base de données nommée restauco (ou le nom défini dans votre fichier de connexion).
+
+Cliquez sur l'onglet Importer.
+
+Sélectionnez le fichier .sql qui se trouve dans le dossier /sql à la racine du projet.
+
+Cliquez sur Exécuter.
+
+🛠 Utilisation
+Assurez-vous que Wamp est bien lancé (icône verte).
+
+Laissez tourner votre terminal avec npm run dev pour que le design Tailwind s'affiche correctement.
+
+Ouvrez votre navigateur et tapez :
+localhost/restophp
