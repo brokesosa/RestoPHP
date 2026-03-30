@@ -1,7 +1,7 @@
 <?php 
-    include 'connexion.php';
+    require_once 'connexion.php';
 
-    $num = $_GET['num_carte'] ?? 0;
+    $num = isset($_GET['num_carte']) ? (int)$_GET['num_carte'] : 0;
 
     $sql = "SELECT * FROM client WHERE num_carte = " . $num;
     $result = mysqli_query($connexion,$sql);
@@ -23,10 +23,10 @@
 <body class="antialiased py-8">
     <div class="container-xl">
         <div class="card p-6 max-w-lg mx-auto">
-            <h2 class="section-title">Modifier l'usager C<?php echo $num; ?></h2>
+            <h2 class="section-title">Modifier l'usager C<?php echo htmlspecialchars($num); ?></h2>
             
             <form action="src/update_traitement.php" method="POST" class="space-y-5">
-                <input type="hidden" name="num_carte" value="<?php echo $num; ?>">
+                <input type="hidden" name="num_carte" value="<?php echo htmlspecialchars($num); ?>">
 
                 <div class="form-group">
                     <label>Nom complet</label>
@@ -45,12 +45,12 @@
 
                 <div class="form-group">
                     <label>Caution (€)</label>
-                    <input type="number" name="caution" class="input-field" value="<?php echo $client['caution']; ?>" required>
+                    <input type="number" name="caution" class="input-field" value="<?php echo htmlspecialchars($client['caution']); ?>" required>
                 </div>
 
                 <div class="form-group">
                             <label>Date de la carte</label>
-                            <input type="date" name="date_carte" class="input-field" value="<?php echo $client['date_carte']; ?>" required>
+                            <input type="date" name="date_carte" class="input-field" value="<?php echo htmlspecialchars($client['date_carte']); ?>" required>
                         </div>
 
                 <div class="flex gap-4">

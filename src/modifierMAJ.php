@@ -1,6 +1,6 @@
 <?php
 
-include 'connexion.php';
+require_once 'connexion.php';
 
 
 $num = $_POST['num_carte'];
@@ -27,7 +27,7 @@ if ($num > 0 && !empty($nom)) {
         exit;
     } else {
         
-        echo "Erreur lors de la mise à jour : " . mysqli_error($connexion);
+        echo "Erreur lors de la mise à jour : " . htmlspecialchars(mysqli_error($connexion));
     }
 
 } else {

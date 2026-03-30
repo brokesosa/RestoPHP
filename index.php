@@ -63,7 +63,7 @@
                     </form>
                 </div>
                 <div class="card p-6 mt-8">
-                    <h2 class="section-title">
+                    <h2 class="section-title ">
                         <i class="fa-solid fa-trash-can mr-2 text-500"></i>
                         Usagers supprimés
                     </h2>
@@ -71,7 +71,7 @@
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr>
+                                <tr class="bg-transparent">
                                     <th class="th-style">N° Carte</th>
                                     <th class="th-style">Nom</th>
                                     <th class="th-style">Catégorie</th>
@@ -81,14 +81,14 @@
                             </thead>
                             <tbody class="divide-y divide-slate-100">
                              <?php
-                             include 'src/connexion.php';
+                             require_once 'src/connexion.php';
                             $sql = "SELECT archives.*, categorie.lib_categ AS nom_categorie
                                     FROM archives
                                     INNER JOIN categorie ON archives.num_categ = categorie.num_categ";
                             $result = mysqli_query($connexion, $sql);
 
                             if (!$result) {
-                              echo "<tr><td colspan='6' class='td-style text-red-500'>Erreur : " . mysqli_error($connexion) . "</td></tr>";
+                              echo "<tr><td colspan='6' class='td-style text-red-500'>Erreur : " . htmlspecialchars(mysqli_error($connexion)) . "</td></tr>";
                             } else {
    
                                 while ($ligne = mysqli_fetch_assoc($result)) {
@@ -132,7 +132,7 @@
                                 <?php endif; ?>
                          </form>
                         <?php
-                        include 'src/connexion.php';
+                        require_once 'src/connexion.php';
                         $sql_total = "SELECT COUNT(*) as total FROM client";
                         $res_total = mysqli_query($connexion, $sql_total);
                         $total = ($res_total) ? mysqli_fetch_assoc($res_total)['total'] : 0;
@@ -145,7 +145,7 @@
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr>
+                                <tr class="bg-transparent">
                                     <th class="th-style">N° Carte</th>
                                     <th class="th-style">Nom</th>
                                     <th class="th-style">Catégorie</th>
@@ -157,7 +157,7 @@
                             <tbody class="divide-y divide-slate-100">
                              <?php
 
-                            $chercher = isset($_GET['chercher']) ? mysqli_real_escape_string($connexion, $_GET['chercher']) : '';
+                            $chercher = isset($_GET['chercher']) ? htmlspecialchars($_GET['chercher']) : '';
 
 
                             $sql = "SELECT client.*, categorie.lib_categ AS nom_categorie
@@ -174,7 +174,7 @@
                             $result = mysqli_query($connexion, $sql);
 
                             if (!$result) {
-                              echo "<tr><td colspan='6' class='td-style text-red-500'>Erreur : " . mysqli_error($connexion) . "</td></tr>";
+                              echo "<tr><td colspan='6' class='td-style text-red-500'>Erreur : " . htmlspecialchars(mysqli_error($connexion)) . "</td></tr>";
                             } else {
    
                                 while ($ligne = mysqli_fetch_assoc($result)) {

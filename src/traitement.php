@@ -1,5 +1,5 @@
 <?php
-include 'connexion.php';
+require_once 'connexion.php';
 
 $nom = $_POST['nom'];
 $num_categ  = $_POST['id_categorie'];
@@ -19,6 +19,6 @@ if (mysqli_query($connexion, $sql)) {
     header('Location: ../index.php');
     exit;
 } else {
-    echo "Erreur lors de l'insertion : " . mysqli_error($connexion);
+    echo "Erreur lors de l'insertion : " . htmlspecialchars(mysqli_error($connexion));
 }
 ?>

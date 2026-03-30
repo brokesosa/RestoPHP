@@ -1,7 +1,7 @@
 <?php
-include 'connexion.php'; 
+require_once 'connexion.php'; 
 
-$num = $_GET['num_carte'];
+$num = htmlspecialchars($_GET['num_carte']);
 
 if ($num > 0) {
     $sql_archive = "INSERT INTO archives SELECT * FROM client WHERE num_carte = $num";
